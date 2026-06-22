@@ -1,39 +1,40 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import OrderPage from './pages/OrderPage';
-import Login from './pages/Login'; // Login page එක import කරලා තියෙන්න ඕනේ
-import AdminDashboard from './pages/AdminDashboard'; // Dashboard එක import කරන්න
-import ProtectedRoute from './components/ProtectedRoute'; // ProtectedRoute එක import කරන්න
-
-// 1. Import the new Orders Page
 import Orders from './pages/Orders';
+import Login from './pages/Login';
+import AdminDashboard from './pages/AdminDashboard';
+import ProtectedRoute from './components/ProtectedRoute';
+import About from './pages/About';
+import Contact from './pages/Contact';
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/order/:id" element={<OrderPage />} />
-        
-        <Route path="/login" element={<Login />} />
-        <Route path="/admin" element={
-          <ProtectedRoute>
-            <AdminDashboard />
-          </ProtectedRoute>
-          } />
-
-        {/* 2. Replace the h1 with our new Orders component */}
-        <Route path="/orders" element={<Orders />} />
-        
-        <Route path="/about" element={<h1>About Us</h1>} />
-        <Route path="/contact" element={<h1>Contact Us</h1>} />
-      </Routes>
+      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+        <Navbar />
+        <div style={{ flex: 1 }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/order/:id" element={<OrderPage />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/admin" element={
+              <ProtectedRoute>
+                <AdminDashboard />
+              </ProtectedRoute>
+            } />
+          </Routes>
+        </div>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
-
 export default App;
