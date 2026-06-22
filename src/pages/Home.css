@@ -1,0 +1,91 @@
+/* Overall container */
+.home-container {
+  text-align: center;
+  font-family: sans-serif;
+}
+
+/* Hero Section Styling */
+.hero-section {
+  background-color: #f4fcf4; /* Very light green background */
+  padding: 80px 20px;
+  margin-bottom: 40px;
+}
+
+.hero-section h1 {
+  color: #2e7d32;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero-section p {
+  color: #555;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+/* Order Now Button */
+.order-now-btn {
+  background-color: #2e7d32;
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.order-now-btn:hover {
+  background-color: #1b5e20; /* Darker green on hover */
+}
+
+/* Popular Flowers Section */
+.popular-section {
+  padding: 20px;
+}
+
+.popular-section h2 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* Grid layout to show cards side by side */
+.flower-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap; /* Allows cards to go to next line on small screens */
+}
+
+/* Individual Flower Card */
+.flower-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 15px;
+  width: 200px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.flower-card:hover {
+  transform: translateY(-5px); /* Card jumps up a little when hovered */
+}
+
+.flower-card img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.flower-card h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.flower-card .price {
+  color: #2e7d32;
+  font-weight: bold;
+  font-size: 16px;
+}
