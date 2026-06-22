@@ -1,19 +1,17 @@
-// Import useState for quantity, and routing tools to get URL data and navigate
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+
+// 1. Import Firebase tools for saving data
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../firebase/config'; // Our database connection
+
 import './OrderPage.css';
 
 function OrderPage() {
-  // 1. Get the flower ID from the URL
   const { id } = useParams();
-  
-  // 2. Tool to redirect the user to another page later
   const navigate = useNavigate();
-
-  // 3. State to keep track of how many flowers the user wants
   const [quantity, setQuantity] = useState(1);
 
-  // 4. Temporary flower data (Notice prices are numbers now, not text)
   const allFlowers = [
     { id: 1, name: "Red Roses", category: "Roses", price: 1500, image: "https://via.placeholder.com/400x300/FFCCCC/FF0000?text=Red+Roses" },
     { id: 2, name: "White Lilies", category: "Lilies", price: 2000, image: "https://via.placeholder.com/400x300/F0F0F0/000000?text=White+Lilies" },
@@ -22,26 +20,36 @@ function OrderPage() {
     { id: 5, name: "Purple Orchids", category: "Orchids", price: 2500, image: "https://via.placeholder.com/400x300/E6E6FA/800080?text=Orchids" },
   ];
 
-  // 5. Find the specific flower by matching the ID
   const selectedFlower = allFlowers.find(flower => flower.id === parseInt(id));
 
-  // 6. If someone types a wrong ID in the URL, show this
   if (!selectedFlower) {
     return <h2 className="error-message">Flower not found!</h2>;
   }
 
-  // 7. Calculate total price dynamically
   const totalPrice = selectedFlower.price * quantity;
 
-  // 8. Function to handle when the user clicks "Confirm Order"
-  const handlePlaceOrder = () => {
-    // Show a temporary success message
-    alert(`Successfully placed order for ${quantity} ${selectedFlower.name}!`);
-    
-    // Redirect the user to the Orders page
-    navigate('/orders');
-  };
+  // 2. Make the function "async" because internet operations take time
+  const handlePlaceOrder = async () => {
+    try {
+      // 3. Add a new document (file) to the "orders" collection (folder)
+      await addDoc(collection(db, "orders"), {
+        name: selectedFlower.name,
+        price: selectedFlower.price,
+        quantity: quantity,
+        // We save the time to know when the order was placed
+        createdAt: new Date() 
+      });
 
+      alert(`Successfully placed order for ${quantity} ${selectedFlower.name}!`);
+      navigate('/orders');
+      
+    } catch (error) {
+      // 4. If something goes wrong, show an error
+      console.error("Error adding document: ", error);
+      alert("Failed to place order. Please try again.");
+    }
+  };
+  
   return (
     <div className="order-page-container">
       <div className="order-card">
