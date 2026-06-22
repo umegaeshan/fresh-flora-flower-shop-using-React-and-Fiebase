@@ -1,8 +1,9 @@
-/* Main container styling */
+/* පරණ CSS ටික මෙතන තියෙන්න ඕනේ... */
+
 .orders-container {
   padding: 40px 20px;
   max-width: 1000px;
-  margin: 0 auto; /* Centers the container */
+  margin: 0 auto;
   min-height: 80vh;
 }
 
@@ -13,21 +14,18 @@
   text-align: center;
 }
 
-/* Make table scrollable on small phone screens */
 .table-wrapper {
   overflow-x: auto;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   border-radius: 10px;
 }
 
-/* Table overall styling */
 .orders-table {
   width: 100%;
-  border-collapse: collapse; /* Removes double borders */
+  border-collapse: collapse;
   background-color: white;
 }
 
-/* Table Header */
 .orders-table th {
   background-color: #2e7d32;
   color: white;
@@ -36,26 +34,82 @@
   font-size: 16px;
 }
 
-/* Table Data rows */
 .orders-table td {
   padding: 15px;
   border-bottom: 1px solid #eeeeee;
   color: #333;
   font-size: 16px;
+  vertical-align: middle; /* Aligns contents properly */
 }
 
-/* Change background color slightly when hovering over a row */
 .orders-table tbody tr:hover {
   background-color: #f9fdf9;
 }
 
-/* Make the total price column bold */
 .row-total {
   font-weight: bold;
   color: #2e7d32;
 }
 
-/* Grand Total Box at the bottom */
+/* --- New CSS for Edit & Delete Buttons --- */
+
+/* Quantity controls inside table row */
+.table-qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-qty-btn {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.table-qty-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.table-qty-value {
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Delete Button Style */
+.delete-btn {
+  background-color: #d32f2f; /* Red color for warning */
+  color: white;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #c62828; /* Darker red on hover */
+}
+
+/* Empty message style */
+.no-orders {
+  font-size: 18px;
+  color: #666;
+  text-align: center;
+  margin-top: 50px;
+}
+
 .grand-total-box {
   margin-top: 30px;
   background-color: #e8f5e9;
