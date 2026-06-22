@@ -4,6 +4,8 @@ import { initializeApp } from "firebase/app";
 // මෙන්න මේ පේළිය අනිවාර්යයෙන්ම එකතු කරන්න:
 import { getFirestore } from "firebase/firestore"; 
 
+import { getAuth } from "firebase/auth";
+
 // Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyCO3h_4NSSQUgGUmP-ySmEShljAD0r1eQ8",
@@ -19,3 +21,5 @@ const app = initializeApp(firebaseConfig);
 
 // දැන් මේක වැඩ කරයි:
 export const db = getFirestore(app);
+
+export const auth = getAuth(app);
