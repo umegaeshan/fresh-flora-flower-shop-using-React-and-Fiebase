@@ -1,16 +1,19 @@
-// Import Link to navigate between pages without reloading
+// Import Link to navigate between pages
 import { Link } from 'react-router-dom';
 
-// The Navbar component function
+// Import our new CSS file
+import './Navbar.css';
+
 function Navbar() {
   return (
-    // The main navigation container
-    <nav>
-      {/* Website Logo or Name */}
-      <h2>Fresh Flora</h2>
+    // Added a className "navbar"
+    <nav className="navbar">
       
-      {/* Navigation Links */}
-      <ul>
+      {/* Added a className "navbar-logo" */}
+      <h2 className="navbar-logo">Fresh Flora</h2>
+      
+      {/* Added a className "navbar-links" */}
+      <ul className="navbar-links">
         <li><Link to="/">Home</Link></li>
         <li><Link to="/products">Products</Link></li>
         <li><Link to="/orders">Orders</Link></li>
@@ -21,5 +24,4 @@ function Navbar() {
   );
 }
 
-// Export the Navbar to use it in other files
 export default Navbar;
