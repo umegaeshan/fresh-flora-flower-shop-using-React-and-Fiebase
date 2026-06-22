@@ -1,7 +1,8 @@
 // 1. Import useEffect to run code when the page loads
 import { useState, useEffect } from 'react';
 // 2. Import tools to read data from Firebase
-import { collection, getDocs } from 'firebase/firestore';
+// මේ විදිහට import එක update කරන්න
+import { collection, getDocs, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import './Orders.css';
 
@@ -35,21 +36,36 @@ function Orders() {
 
 
 // 2. Function to delete an order
-  const handleDelete = (orderId) => {
-    const updatedOrders = myOrders.filter(order => order.id !== orderId);
-    setMyOrders(updatedOrders);
+const handleDelete = async (orderId) => {
+    try {
+      // 1. Firebase එකෙන් අදාල document එක delete කරන්න
+      await deleteDoc(doc(db, "orders", orderId));
+      
+      // 2. ඊට පස්සේ Screen එකෙන් update කරන්න
+      setMyOrders(myOrders.filter(order => order.id !== orderId));
+    } catch (error) {
+      console.error("Error deleting order: ", error);
+    }
   };
 
   // 3. Function to update quantity
-  const handleQuantityChange = (orderId, newQuantity) => {
+  const handleQuantityChange = async (orderId, newQuantity) => {
     if (newQuantity < 1) return;
-    const updatedOrders = myOrders.map(order => {
-      if (order.id === orderId) {
-        return { ...order, quantity: newQuantity };
-      }
-      return order;
-    });
-    setMyOrders(updatedOrders);
+
+    try {
+      // 1. Database එකේ දත්ත update කරන්න
+      const orderRef = doc(db, "orders", orderId);
+      await updateDoc(orderRef, {
+        quantity: newQuantity
+      });
+
+      // 2. Screen එකේ දත්ත update කරන්න
+      setMyOrders(myOrders.map(order => 
+        order.id === orderId ? { ...order, quantity: newQuantity } : order
+      ));
+    } catch (error) {
+      console.error("Error updating order: ", error);
+    }
   };
 
   // 4. Calculate total
