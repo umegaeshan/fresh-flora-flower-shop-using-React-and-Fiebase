@@ -1,0 +1,72 @@
+/* Main container styling */
+.orders-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto; /* Centers the container */
+  min-height: 80vh;
+}
+
+.orders-container h2 {
+  color: #2e7d32;
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Make table scrollable on small phone screens */
+.table-wrapper {
+  overflow-x: auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+/* Table overall styling */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse; /* Removes double borders */
+  background-color: white;
+}
+
+/* Table Header */
+.orders-table th {
+  background-color: #2e7d32;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  font-size: 16px;
+}
+
+/* Table Data rows */
+.orders-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eeeeee;
+  color: #333;
+  font-size: 16px;
+}
+
+/* Change background color slightly when hovering over a row */
+.orders-table tbody tr:hover {
+  background-color: #f9fdf9;
+}
+
+/* Make the total price column bold */
+.row-total {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+/* Grand Total Box at the bottom */
+.grand-total-box {
+  margin-top: 30px;
+  background-color: #e8f5e9;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: right;
+  border-left: 5px solid #2e7d32;
+}
+
+.grand-total-box h3 {
+  margin: 0;
+  color: #2e7d32;
+  font-size: 24px;
+}
