@@ -1,26 +1,32 @@
-/* Navbar container styling */
+/* Navbar container styling - Modern Clean Look */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: #ffffff;
-  padding: 15px 50px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 15px 80px; /* පැතිවලින් ඉඩ වැඩි කරා */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid #f0f0f0;
 }
 
 /* Logo styling */
 .navbar-logo {
   color: #2e7d32;
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
   margin: 0;
+  cursor: pointer;
 }
 
 /* Links list styling */
 .navbar-links {
   list-style: none;
   display: flex;
-  gap: 30px;
+  align-items: center; /* බොත්තම් සහ ලින්ක්ස් සමානව පෙළගස්වන්න */
+  gap: 35px;
   margin: 0;
   padding: 0;
 }
@@ -28,13 +34,40 @@
 /* Individual link styling */
 .navbar-links li a {
   text-decoration: none;
-  color: #333333;
-  font-size: 16px;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  color: #4a4a4a;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase; /* අකුරු කැපිටල් පෙනුමක් ලබාදෙන්න */
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
 /* Hover effect for links */
 .navbar-links li a:hover {
   color: #2e7d32;
+}
+
+/* Auth Buttons Styling */
+.auth-btn {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px; /* බටන් එක රවුම් කරා */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+}
+
+.auth-btn:hover {
+  background-color: #1b5e20;
+  transform: translateY(-2px); /* මවුස් එක ගෙනිච්චම පොඩ්ඩක් උඩට එනවා */
+  box-shadow: 0 6px 12px rgba(46, 125, 50, 0.3);
+}
+
+.auth-links {
+  display: flex;
+  gap: 15px;
 }
