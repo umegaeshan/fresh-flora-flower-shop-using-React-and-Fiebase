@@ -1,0 +1,121 @@
+/* Container for the whole page */
+.order-page-container {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+  background-color: #f9f9f9;
+  min-height: 80vh;
+}
+
+/* The white card holding the order details */
+.order-card {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  max-width: 800px;
+  width: 100%;
+}
+
+/* Left side image container */
+.order-image {
+  flex: 1; /* Takes half the space */
+}
+
+.order-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right side details container */
+.order-details {
+  flex: 1; /* Takes the other half */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.order-details h2 {
+  color: #2e7d32;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.unit-price {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Quantity Controls Styling */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.qty-btn {
+  background-color: #e0e0e0;
+  border: none;
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.qty-btn:hover {
+  background-color: #bdbdbd;
+}
+
+.qty-display {
+  font-size: 24px;
+  min-width: 30px;
+  text-align: center;
+}
+
+/* Total Price */
+.total-price-box {
+  background-color: #e8f5e9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  border-left: 5px solid #2e7d32;
+}
+
+.total-price-box h3 {
+  margin: 0;
+  color: #2e7d32;
+  font-size: 24px;
+}
+
+/* Confirm Order Button */
+.confirm-order-btn {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.confirm-order-btn:hover {
+  background-color: #f57c00;
+}
+
+/* Error Message */
+.error-message {
+  text-align: center;
+  color: red;
+  margin-top: 50px;
+}
